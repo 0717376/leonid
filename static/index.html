@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leonid Paint</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="window">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-text">Leonid Paint - Farewell Edition</div>
+            <div class="title-bar-controls">
+                <button class="title-btn minimize"></button>
+                <button class="title-btn maximize"></button>
+                <button class="title-btn close"></button>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="menu-bar">
+            <span class="menu-item">File</span>
+            <span class="menu-item">Edit</span>
+            <span class="menu-item">View</span>
+            <span class="menu-item">Image</span>
+            <span class="menu-item" id="menu-export">Save PNG</span>
+            <span class="menu-item menu-right" id="online-count">Online: 1</span>
+        </div>
+
+        <!-- Main Area -->
+        <div class="main-area">
+            <!-- Tool Box -->
+            <div class="toolbox">
+                <div class="tool-group">
+                    <button class="tool-btn" id="tool-pencil" title="Pencil">
+                        <div class="tool-icon pencil"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-eraser" title="Eraser">
+                        <div class="tool-icon eraser"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-undo" title="Undo (Ctrl+Z)">
+                        <div class="tool-icon undo"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-clear-mine" title="Clear all my pixels">
+                        <div class="tool-icon clear-mine"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-move" title="Move Canvas">
+                        <div class="tool-icon move"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-zoom-in" title="Zoom In">
+                        <div class="tool-icon zoom-in"></div>
+                    </button>
+                    <button class="tool-btn" id="tool-zoom-out" title="Zoom Out">
+                        <div class="tool-icon zoom-out"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-scroll" id="canvas-scroll">
+                    <div class="canvas-wrapper">
+                        <canvas id="pixel-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="palette-bar">
+            <div class="current-colors">
+                <div class="color-display">
+                    <div class="fg-color" id="fg-color"></div>
+                    <div class="bg-color"></div>
+                </div>
+            </div>
+            <div class="color-palette" id="color-palette"></div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-section coordinates" id="coordinates">512 x 512</div>
+            <div class="status-section status-text" id="status-text">For Leonid - with love from the team!</div>
+            <div class="status-section zoom-level" id="zoom-level">100%</div>
+        </div>
+    </div>
+
+    <!-- Pixel Info Modal (Win95 style) -->
+    <div class="modal hidden" id="pixel-modal">
+        <div class="modal-window">
+            <div class="title-bar">
+                <div class="title-bar-text">Pixel Info</div>
+                <div class="title-bar-controls">
+                    <button class="title-btn close" id="modal-close"></button>
+                </div>
+            </div>
+            <div class="modal-content">
+                <p id="modal-coords"></p>
+                <p id="modal-owner"></p>
+                <div class="modal-buttons">
+                    <button class="win-btn hidden" id="modal-delete">Delete</button>
+                    <button class="win-btn" id="modal-ok">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/static/js/paint.js"></script>
+</body>
+</html>
